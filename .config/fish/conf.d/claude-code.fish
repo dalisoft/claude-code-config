@@ -1,14 +1,47 @@
-# Claude Code
-set -gx CLAUDE_BASH_TIMEOUT 86400
-set -gx CLAUDE_MAX_EXECUTION_TIME 86400
+# ********************************
+# ********* Claude Code **********
+# ********************************
+
+# Bash commands
+set -gx BASH_DEFAULT_TIMEOUT_MS 86400
+set -gx BASH_MAX_TIMEOUT_MS 86400
+
+# Model API connections
+set -gx API_TIMEOUT_MS 3000000
+set -gx CLAUDE_CODE_PROXY_RESOLVES_HOSTS true
+
+# Updater settings
+set -gx DISABLE_AUTOUPDATER 1
+set -gx FORCE_AUTOUPDATE_PLUGINS false
+
+# Privacy
+set -gx CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY 1
+set -gx DISABLE_FEEDBACK_COMMAND 1
+set -gx DISABLE_ERROR_REPORTING 1
+set -gx DISABLE_TELEMETRY 1
+
+# Memory
+set -gx CLAUDE_CODE_DISABLE_AUTO_MEMORY 1
+
+# Skills
+set -gx CLAUDE_CODE_DISABLE_BUNDLED_SKILLS 1
+
+# Local AI models caching
+# See link for more info
+# https://unsloth.ai/docs/basics/claude-code#fixing-90-slower-inference-in-claude-code
 set -gx CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC 1
 set -gx CLAUDE_CODE_ATTRIBUTION_HEADER 0
-set -gx CLAUDE_CODE_NO_FLICKER 1
+set -gx CLAUDE_CODE_ENABLE_TELEMETRY 0
+
+# Disk performance
+set -gx CLAUDE_CODE_DISABLE_FILE_CHECKPOINTING 1
+
+# TUI performance
 set -gx CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN 0
+set -gx CLAUDE_CODE_NO_FLICKER 1
+
+# Model behavior
 set -gx CLAUDE_CODE_DISABLE_1M_CONTEXT 1
-set -gx CLAUDE_CODE_PROXY_RESOLVES_HOSTS true
-set -gx DISABLE_TELEMETRY 1
-set -gx DISABLE_ERROR_REPORTING 1
-set -gx API_TIMEOUT_MS 3000000
+
+# Tool calling improvements
 set -gx ENABLE_TOOL_SEARCH true
-set -gx FORCE_AUTOUPDATE_PLUGINS true
