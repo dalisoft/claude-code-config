@@ -6,7 +6,7 @@ Configuration mostly should be compatible with 5 last previous versions.
 
 | Name        | Reference                                        | Version  | Compatible         |
 | ----------- | ------------------------------------------------ | -------- | ------------------ |
-| Claude Code | [`.claude/settings.json`](.claude/settings.json) | v2.1.330 | v2.1.321 and later |
+| Claude Code | [`.claude/settings.json`](.claude/settings.json) | v2.1.332 | v2.1.323 and later |
 
 ### AI MCP Auth
 
