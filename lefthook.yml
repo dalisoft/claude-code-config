@@ -1,0 +1,12 @@
+pre-commit:
+  parallel: true
+  jobs:
+    - name: biome
+      glob: "*.{json,jsonc}"
+      run: bun x biome check --write --no-errors-on-unmatched {staged_files}
+      stage_fixed: true
+
+    - name: rumdl
+      glob: "*.md"
+      run: bun x rumdl fmt {staged_files}
+      stage_fixed: true

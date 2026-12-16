@@ -1,13 +1,15 @@
 {
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
+    "lefthook": "^2.3.3",
     "rumdl": "^0.4.1"
   },
   "name": "claude-code-config",
   "private": true,
   "scripts": {
     "format": "biome check --write && rumdl fmt .",
-    "lint": "biome check && rumdl check ."
+    "lint": "biome check && rumdl check .",
+    "prepare": "lefthook install"
   },
   "type": "module"
 }
