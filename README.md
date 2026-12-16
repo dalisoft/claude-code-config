@@ -68,6 +68,7 @@ See [docs/security.md](docs/security.md#variables-that-only-work-from-the-shell)
 | [docs/third-party.md](docs/third-party.md)   | DeepSeek, GLM and local models behind this config           |
 | [docs/costs.md](docs/costs.md)               | Model and context recommendations, where the tokens go      |
 | [docs/ade.md](docs/ade.md)                   | T3 Code, Orca and other hosts that embed Claude Code        |
+| [docs/oauth.md](docs/oauth.md)               | Why not to use a subscription login outside Claude Code     |
 
 ## Commands
 
