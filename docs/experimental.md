@@ -6,20 +6,20 @@ each one stands in this config. Config lives in
 
 ## Status
 
-| Feature               | State here             | Switch                                                      |
-| --------------------- | ---------------------- | ----------------------------------------------------------- |
-| Code Mode             | Off                    | `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=0`                      |
-| Agent teams           | On                     | `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`                    |
-| Remote Control        | Requested, but blocked | `remoteControlAtStartup: true`; see below                   |
-| Advisor tool          | Off                    | `CLAUDE_CODE_DISABLE_ADVISOR_TOOL=1`                        |
-| Workflows             | Off                    | `disableWorkflows: true`, `CLAUDE_CODE_DISABLE_WORKFLOWS=1` |
-| Fullscreen rendering  | On                     | `CLAUDE_CODE_NO_FLICKER=1`                                  |
-| MCP tool search       | On                     | `ENABLE_TOOL_SEARCH=1`                                      |
-| Fast mode             | Off                    | `CLAUDE_CODE_DISABLE_FAST_MODE=1`                           |
-| Artifacts             | Off                    | `enableArtifact: false`, `CLAUDE_CODE_DISABLE_ARTIFACT=1`   |
-| Channels              | Off                    | `channelsEnabled: false`                                    |
-| Pre-release API betas | On                     | `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=0`                  |
-| Server feature flags  | Not fetched            | `CLAUDE_CODE_DISABLE_FEATURE_FLAGS=1`                       |
+| Feature               | State here  | Switch                                                      |
+| --------------------- | ----------- | ----------------------------------------------------------- |
+| Code Mode             | Off         | `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=0`                      |
+| Agent teams           | On          | `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`                    |
+| Remote Control        | Off         | `remoteControlAtStartup: false`; `/enable-rc` turns it on   |
+| Advisor tool          | Off         | `CLAUDE_CODE_DISABLE_ADVISOR_TOOL=1`                        |
+| Workflows             | Off         | `disableWorkflows: true`, `CLAUDE_CODE_DISABLE_WORKFLOWS=1` |
+| Fullscreen rendering  | On          | `CLAUDE_CODE_NO_FLICKER=1`                                  |
+| MCP tool search       | On          | `ENABLE_TOOL_SEARCH=1`                                      |
+| Fast mode             | Off         | `CLAUDE_CODE_DISABLE_FAST_MODE=1`                           |
+| Artifacts             | Off         | `enableArtifact: false`, `CLAUDE_CODE_DISABLE_ARTIFACT=1`   |
+| Channels              | Off         | `channelsEnabled: false`                                    |
+| Pre-release API betas | On          | `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=0`                  |
+| Server feature flags  | Not fetched | `CLAUDE_CODE_DISABLE_FEATURE_FLAGS=1`                       |
 
 ## Feature flags
 
@@ -54,7 +54,7 @@ app.
 
 | Key                                                | Value   | Effect                                                        |
 | -------------------------------------------------- | ------- | ------------------------------------------------------------- |
-| `remoteControlAtStartup`                           | `true`  | Connect automatically when a session starts.                  |
+| `remoteControlAtStartup`                           | `false` | Do not connect automatically when a session starts.           |
 | `disableRemoteControl`                             | `false` | Not blocked by settings.                                      |
 | `agentPushNotifEnabled`, `inputNeededNotifEnabled` | `true`  | Push notifications while it is connected.                     |
 | `CLAUDE_CODE_ENABLE_REMOTE_CONTROL`                | `1`     | Not found in the v2.1.348 binary or reference; has no effect. |
@@ -62,19 +62,19 @@ app.
 Requirements: a Pro, Max, Ultra, Team or Enterprise login (no API keys), the
 default API endpoint (no `ANTHROPIC_BASE_URL`), and feature-flag fetching.
 
-**As configured, Remote Control cannot connect.** The official requirements
-say it is unavailable while `CLAUDE_CODE_DISABLE_FEATURE_FLAGS` (or
+Remote Control is off by default here, and it could not connect anyway: the
+official requirements say it is unavailable while
+`CLAUDE_CODE_DISABLE_FEATURE_FLAGS` (or
 `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`) is set, and this config sets the
 former together with its old name `DISABLE_GROWTHBOOK`. The comment "Remote
 Control requires" next to those two lines in the fish block has it backwards.
-Pick one:
 
-- **Remote Control on**: remove `CLAUDE_CODE_DISABLE_FEATURE_FLAGS` and
-  `DISABLE_GROWTHBOOK` from `settings.json` and the fish block. Keeping
-  `DISABLE_TELEMETRY=1` and `DO_NOT_TRACK=1` is fine: with only those set it
-  stays available (v2.1.283+), unless an organization requires Trusted Devices.
-- **Flags off**: set `remoteControlAtStartup` to `false` and drop
-  `CLAUDE_CODE_ENABLE_REMOTE_CONTROL`, so the config says what it does.
+To turn it on, run `/enable-rc` in this repo. It sets
+`remoteControlAtStartup` to `true` and removes the two feature-flag variables
+from `settings.json` and the fish block. `DISABLE_TELEMETRY=1` and
+`DO_NOT_TRACK=1` stay: with only those set Remote Control is available
+(v2.1.283+), unless an organization requires Trusted Devices. `/disable-rc`
+restores the default.
 
 ## Agent teams
 
@@ -109,12 +109,12 @@ renderer, `/tui default`.
 Things in the config that do not do what they appear to, found while writing
 these guides:
 
-| Item                                                            | Problem                                                                       |
-| --------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| Remote Control vs feature flags                                 | Enabled and blocked at once; see above.                                       |
-| `CLAUDE_CODE_MAX_SUBAGENTS_PER_SESSION`                         | Removed upstream in v2.1.224; a no-op.                                        |
-| `CLAUDE_CODE_ENABLE_REMOTE_CONTROL`, `OTEL_LOG_MESSAGE_CONTENT` | Not present in the v2.1.348 binary.                                           |
-| `CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY`                          | Needs v2.1.348, newer than the README's compatible floor; ignored below that. |
+| Item                                                            | Problem                                                                                                |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| "Remote Control requires" comments                              | On the two feature-flag lines in the fish block; the flags block Remote Control rather than enable it. |
+| `CLAUDE_CODE_MAX_SUBAGENTS_PER_SESSION`                         | Removed upstream in v2.1.224; a no-op.                                                                 |
+| `CLAUDE_CODE_ENABLE_REMOTE_CONTROL`, `OTEL_LOG_MESSAGE_CONTENT` | Not present in the v2.1.348 binary.                                                                    |
+| `CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY`                          | Needs v2.1.348, newer than the README's compatible floor; ignored below that.                          |
 
 ## Related
 

@@ -32,8 +32,8 @@ to `0` does not work for the two marked above.
 `DISABLE_TELEMETRY` and `DO_NOT_TRACK` also turn flag fetching off on their
 own. With fetching off, features rolled out by flag are unavailable: Remote
 Control, messaging sessions on other machines, `claude import`, `/skill-doctor`
-and `/restart`. That conflicts with the Remote Control settings in this repo;
-see [experimental.md](experimental.md#remote-control).
+and `/restart`. Remote Control is off by default for that reason; see
+[experimental.md](experimental.md#remote-control).
 
 `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` is intentionally **not** set. It is
 the broadest switch, and it was removed here so that live usage statistics keep
