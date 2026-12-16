@@ -67,6 +67,20 @@ See [docs/security.md](docs/security.md#variables-that-only-work-from-the-shell)
 | [docs/costs.md](docs/costs.md)               | Model and context recommendations, where the tokens go      |
 | [docs/ade.md](docs/ade.md)                   | T3 Code, Orca and other hosts that embed Claude Code        |
 
+## Commands
+
+Project-scoped commands in [`.claude/commands`](.claude/commands). Run them
+from a Claude Code session started in this repo. Each one edits
+`settings.json` and the fish block together, updates the guides, and validates
+both files.
+
+| Command            | Effect                                                                                                      |
+| ------------------ | ----------------------------------------------------------------------------------------------------------- |
+| `/enable-advisor`  | Turn the [advisor tool](docs/models.md#advisor-model) on.                                                   |
+| `/disable-advisor` | Turn it off (the shipped state).                                                                            |
+| `/enable-rc`       | Turn [Remote Control](docs/experimental.md#remote-control) on, which also re-enables feature-flag fetching. |
+| `/disable-rc`      | Turn it off and stop fetching feature flags.                                                                |
+
 ## MCP auth
 
 | Agent    | Command        | Guide                                                                             |
