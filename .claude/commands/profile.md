@@ -1,14 +1,14 @@
 ---
 description: Apply a plan profile (context, models, effort, advisor) to settings.json and the fish env block
-argument-hint: "<pro|max5|max20> [--dry-run]"
+argument-hint: "<pro|max5|max20|vip> [--dry-run]"
 ---
 
 Apply one plan profile to this repo's config. The profile is the first word of
 the arguments: `$ARGUMENTS`
 
-If it is missing or not one of `pro`, `max5`, `max20` (`ultra` is an alias of
-`max20`), show the table below, say which profile the config currently
-matches, if any, and stop without editing.
+If it is missing or not one of `pro`, `max5`, `max20`, `vip` (`ultra` is an
+alias of `max20`), show the table below, say which profile the config
+currently matches, if any, and stop without editing.
 
 ## Profiles
 
@@ -17,6 +17,7 @@ matches, if any, and stop without editing.
 | `pro`   | Pro              | `econom` | Opus 5.5, `medium` | Haiku 5.5, `xhigh`   | off       |
 | `max5`  | Max 5x           | `smart`  | Opus 5.5, `medium` | Sonnet 5.5, `medium` | Fable 5.2 |
 | `max20` | Max 20x or Ultra | `smart`  | Opus 5.5, `high`   | Sonnet 5.5, `high`   | off       |
+| `vip`   | No usage concern | `max`    | Fable 5.2, `high`  | Sonnet 5.5, `high`   | off       |
 
 Context presets:
 
@@ -24,6 +25,7 @@ Context presets:
 | -------- | --------------------------------- | ------------------------------------- |
 | `econom` | `272000`                          | `128000`                              |
 | `smart`  | `400000`                          | `160000`                              |
+| `max`    | `1000000`                         | `200000`                              |
 
 ## What to set
 
@@ -35,9 +37,16 @@ strings.
    - `CLAUDE_CODE_AUTO_COMPACT_WINDOW` and
      `CLAUDE_CODE_IDLE_COMPACT_MIN_TOKENS` from the preset.
 2. **Main model** (`settings.json` only)
-   - `model` → `"opus"`
-   - `modelSettings["claude-opus-5-5"].effortLevel` → the profile's level
-   - Leave the other `modelSettings` entries and `effortLevel` alone.
+   - Opus 5.5: `model` → `"opus"`, and
+     `modelSettings["claude-opus-5-5"].effortLevel` → the profile's level
+   - Fable 5.2: `model` → `"fable"`, and
+     `modelSettings["claude-fable-5-2"].effortLevel` → the profile's level.
+     Check that the `fable` alias resolves to Fable 5.2 on the installed
+     version; if it resolves to something else, set `model` to
+     `"claude-fable-5-2"` and say so.
+   - Leave the other `modelSettings` entries and `effortLevel` alone. In
+     particular, do not reset the entry of the model the profile is moving
+     away from.
 3. **Subagent model** (both files)
    - `CLAUDE_CODE_SUBAGENT_MODEL` → `haiku` or `sonnet`
    - `CLAUDE_CODE_SUBAGENT_EFFORT` → the profile's level
@@ -45,9 +54,7 @@ strings.
 4. **Advisor**
    - Off: follow `.claude/commands/disable-advisor.md`.
    - Fable 5.2: follow `.claude/commands/enable-advisor.md`, and set
-     `advisorModel` to `"fable"`. Check that the `fable` alias resolves to
-     Fable 5.2 on the installed version; if it resolves to something else, set
-     `"claude-fable-5-2"` and say so.
+     `advisorModel` to `"fable"`, with the same alias check as above.
 
 Rules:
 
