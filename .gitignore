@@ -1,0 +1,9 @@
+.DS_Store
+
+# Claude Code — allowlist: only settings.json is tracked.
+.claude/*
+!.claude/settings.json
+.claude/settings.local.json
+
+# Claude Code — global state (OAuth account, email, project paths, machine IDs)
+.claude.json
