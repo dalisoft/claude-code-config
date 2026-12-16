@@ -4,7 +4,7 @@ Claude Code configuration tuned for privacy, performance and cost.
 
 | Config version | Compatible         |
 | -------------- | ------------------ |
-| v2.1.348       | v2.1.335 and later |
+| v2.1.337       | v2.1.328 and later |
 
 @dalisoft's [Claude Code](https://code.claude.com/docs) configuration: one
 `settings.json`, a matching fish environment block, and a guide per feature
@@ -28,7 +28,7 @@ Configuration should mostly be compatible with the last 10 releases.
 
 | Name        | Reference                                        | Version  | Compatible         |
 | ----------- | ------------------------------------------------ | -------- | ------------------ |
-| Claude Code | [`.claude/settings.json`](.claude/settings.json) | v2.1.348 | v2.1.335 and later |
+| Claude Code | [`.claude/settings.json`](.claude/settings.json) | v2.1.337 | v2.1.328 and later |
 
 "Compatible" is the oldest of the last 10 releases and rolls forward with each
 audit. New keys are checked against the installed binary and the official
