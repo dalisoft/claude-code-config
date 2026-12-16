@@ -31,8 +31,8 @@ says, in short:
 - Anthropic reserves the right to enforce these restrictions, and may do so
   without prior notice.
 
-"Without prior notice" is the part that matters: there is no warning step
-before an account is restricted, and a subscription is not refunded for it.
+"Without prior notice" is the part that matters: there is no promised warning
+step before an account is restricted.
 
 ## What to use instead
 
