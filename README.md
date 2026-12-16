@@ -1,5 +1,7 @@
 # claude-code-config
 
+Claude Code configuration tuned for privacy, performance and cost.
+
 | Config version | Compatible         |
 | -------------- | ------------------ |
 | v2.1.346       | v2.1.333 and later |
