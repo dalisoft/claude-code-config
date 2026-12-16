@@ -25,7 +25,8 @@ To change it for one session use `/autocompact 500k` or
 minimum is `100000`.
 
 The window and the idle threshold below are set as a pair by the context
-preset of a plan profile (`econom` 272K/128K, `smart` 400K/160K). This repo
+preset of a plan profile (`econom` 272K/128K, `smart` 400K/160K, `max`
+1M/200K). This repo
 ships `smart`. See [costs.md](costs.md#profiles) and `/profile`.
 
 ## Compaction
