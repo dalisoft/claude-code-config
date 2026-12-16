@@ -28,6 +28,7 @@ Apply one with `/profile <name>` from a session started in this repo; it edits
 | `pro`   | Pro              | `econom` | Opus 5.5, `medium` | Haiku 5.5, `xhigh`   | off       |
 | `max5`  | Max 5x           | `smart`  | Opus 5.5, `medium` | Sonnet 5.5, `medium` | Fable 5.2 |
 | `max20` | Max 20x or Ultra | `smart`  | Opus 5.5, `high`   | Sonnet 5.5, `high`   | off       |
+| `vip`   | No usage concern | `max`    | Fable 5.2, `high`  | Sonnet 5.5, `high`   | off       |
 
 Current profile: none exactly. The shipped config is `smart` context, Opus 5.5
 at `medium`, Sonnet 5.5 subagents at `high`, advisor off, which sits between
@@ -44,6 +45,11 @@ Why each one looks the way it does:
 - **`max20`**: usage is no longer the constraint, so effort goes to `high` on
   both the main model and the subagents. With Opus already at `high`, the
   advisor adds little and is off.
+- **`vip`**: for when usage does not matter at all. Fable 5.2 at `high` as
+  the main model with the full 1M window; subagents stay on Sonnet at `high`.
+  No advisor, because the main model is already the strongest one. This is
+  the most expensive combination by a wide margin: Fable on every turn, and
+  up to 1M tokens re-sent per turn.
 
 Context presets, from the `ai-context` script in
 [dalisoft/dotfiles](https://github.com/dalisoft/dotfiles):
@@ -53,7 +59,7 @@ Context presets, from the `ai-context` script in
 | `minimal` | 200K           | 100K              |                 |
 | `econom`  | 272K           | 128K              | `pro`           |
 | `smart`   | 400K           | 160K              | `max5`, `max20` |
-| `max`     | 1M             | 200K              |                 |
+| `max`     | 1M             | 200K              | `vip`           |
 
 On an API key, start from `pro` and also set the cache TTLs to `5m`; see
 [Caching](#caching).
