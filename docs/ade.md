@@ -72,8 +72,10 @@ orchestration tools over MCP. What to expect with this config:
 
 - The model, effort, sandbox and subagent limits in this repo apply to its
   threads.
+
 - Built-in subagent types are absent (see above); forks and delegated tasks
   still work.
+
 - T3 Code's own telemetry is separate from Claude Code's. In the shell that
   launches it:
 
