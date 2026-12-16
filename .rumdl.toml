@@ -1,0 +1,9 @@
+[global]
+disable = ["MD013", "MD033"]
+
+[MD060]
+enabled = true
+style = "aligned"
+
+[per-file-ignores]
+".claude/commands/*.md" = ["MD041"]
