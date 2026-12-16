@@ -242,7 +242,7 @@
   "promptCacheTtl": "1h",
   "promptSuggestionEnabled": false,
   "prStatusFooterEnabled": true,
-  "remoteControlAtStartup": true,
+  "remoteControlAtStartup": false,
   "respectGitignore": true,
   "respondToBashCommands": true,
   "sandbox": {
