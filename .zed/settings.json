@@ -1,0 +1,41 @@
+{
+  "format_on_save": "on",
+  "languages": {
+    "JSON": {
+      "code_actions_on_format": {
+        "source.action.useSortedKeys.biome": true
+      },
+      "formatter": {
+        "language_server": {
+          "name": "biome"
+        }
+      }
+    },
+    "JSONC": {
+      "code_actions_on_format": {
+        "source.action.useSortedKeys.biome": true
+      },
+      "formatter": {
+        "language_server": {
+          "name": "biome"
+        }
+      }
+    },
+    "Markdown": {
+      "formatter": {
+        "external": {
+          "arguments": [
+            "x",
+            "rumdl",
+            "fmt",
+            "-",
+            "--silent",
+            "--stdin-filename",
+            "{buffer_path}"
+          ],
+          "command": "bun"
+        }
+      }
+    }
+  }
+}
