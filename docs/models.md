@@ -75,9 +75,9 @@ model in `modelSettings`, or `effortLevel`), then the model's own default.
 | `DISABLE_EXTRA_USAGE_COMMAND`                       | `1`          | Hide `/usage-credits`, so usage beyond the plan is not bought from a session.           |
 | `API_TIMEOUT_MS`                                    | `3000000`    | 50 minutes for response headers, for slow local or third-party backends.                |
 
-The config assumes a Max plan (5x or 10x). On Pro, Opus at `high` runs out
-quickly: set `model` to `sonnet` and keep Opus for `/model opus` when needed.
-See [costs.md](costs.md#models).
+The right model, effort and advisor depend on the plan. Use `/profile pro`,
+`/profile max5` or `/profile max20` to apply a matching set; see
+[costs.md](costs.md#profiles).
 
 ## Subagent model
 
