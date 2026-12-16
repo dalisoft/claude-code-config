@@ -99,6 +99,12 @@ starts the `claude` binary under your user account reads the same
    session's working directory.
 5. Turn off the host's own telemetry separately.
 
+## Subscription login
+
+An ADE is fine to use with a subscription as long as it runs the unmodified
+`claude` binary and leaves the login to it. One that asks for your Claude
+login itself is not; see [oauth.md](oauth.md).
+
 ## Related
 
 - [subagent.md](subagent.md), [security.md](security.md), [privacy.md](privacy.md)
