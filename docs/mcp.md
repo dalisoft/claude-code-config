@@ -40,9 +40,8 @@ cached prefix stable; see [context.md](context.md#prompt-caching).
 
 Two things turn tool search off regardless of this variable:
 
-- `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`. `settings.json` has `0`, but the
-  fish block sets `1`. Keep the two in agreement; see
-  [experimental.md](experimental.md#known-inconsistencies).
+- `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`. It is `0` here, in both
+  `settings.json` and the fish block, so tool search stays on.
 - A gateway or third-party backend that rejects the beta header. Use
   `ENABLE_TOOL_SEARCH=false` there to load all tools upfront; see
   [third-party.md](third-party.md).

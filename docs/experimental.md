@@ -6,20 +6,20 @@ each one stands in this config. Config lives in
 
 ## Status
 
-| Feature               | State here                              | Switch                                                      |
-| --------------------- | --------------------------------------- | ----------------------------------------------------------- |
-| Code Mode             | Off                                     | `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=0`                      |
-| Agent teams           | On                                      | `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`                    |
-| Remote Control        | Requested, but blocked                  | `remoteControlAtStartup: true`; see below                   |
-| Advisor tool          | Off                                     | `CLAUDE_CODE_DISABLE_ADVISOR_TOOL=1`                        |
-| Workflows             | Off                                     | `disableWorkflows: true`, `CLAUDE_CODE_DISABLE_WORKFLOWS=1` |
-| Fullscreen rendering  | On                                      | `CLAUDE_CODE_NO_FLICKER=1`                                  |
-| MCP tool search       | On                                      | `ENABLE_TOOL_SEARCH=1`                                      |
-| Fast mode             | Off                                     | `CLAUDE_CODE_DISABLE_FAST_MODE=1`                           |
-| Artifacts             | Off                                     | `enableArtifact: false`, `CLAUDE_CODE_DISABLE_ARTIFACT=1`   |
-| Channels              | Off                                     | `channelsEnabled: false`                                    |
-| Pre-release API betas | On in `settings.json`, stripped in fish | `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS`                    |
-| Server feature flags  | Not fetched                             | `CLAUDE_CODE_DISABLE_FEATURE_FLAGS=1`                       |
+| Feature               | State here             | Switch                                                      |
+| --------------------- | ---------------------- | ----------------------------------------------------------- |
+| Code Mode             | Off                    | `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=0`                      |
+| Agent teams           | On                     | `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`                    |
+| Remote Control        | Requested, but blocked | `remoteControlAtStartup: true`; see below                   |
+| Advisor tool          | Off                    | `CLAUDE_CODE_DISABLE_ADVISOR_TOOL=1`                        |
+| Workflows             | Off                    | `disableWorkflows: true`, `CLAUDE_CODE_DISABLE_WORKFLOWS=1` |
+| Fullscreen rendering  | On                     | `CLAUDE_CODE_NO_FLICKER=1`                                  |
+| MCP tool search       | On                     | `ENABLE_TOOL_SEARCH=1`                                      |
+| Fast mode             | Off                    | `CLAUDE_CODE_DISABLE_FAST_MODE=1`                           |
+| Artifacts             | Off                    | `enableArtifact: false`, `CLAUDE_CODE_DISABLE_ARTIFACT=1`   |
+| Channels              | Off                    | `channelsEnabled: false`                                    |
+| Pre-release API betas | On                     | `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=0`                  |
+| Server feature flags  | Not fetched            | `CLAUDE_CODE_DISABLE_FEATURE_FLAGS=1`                       |
 
 ## Feature flags
 
@@ -109,14 +109,12 @@ renderer, `/tui default`.
 Things in the config that do not do what they appear to, found while writing
 these guides:
 
-| Item                                                            | Problem                                                                                                                                         |
-| --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Remote Control vs feature flags                                 | Enabled and blocked at once; see above.                                                                                                         |
-| `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS`                        | `0` in `settings.json`, `1` in the fish block. `1` strips beta headers and keeps MCP tool search off, which contradicts `ENABLE_TOOL_SEARCH=1`. |
-| `DISABLE_INSTALL_GITHUB_APP_COMMAND`                            | `1` in `settings.json`, unset in the fish block.                                                                                                |
-| `CLAUDE_CODE_MAX_SUBAGENTS_PER_SESSION`                         | Removed upstream in v2.1.224; a no-op.                                                                                                          |
-| `CLAUDE_CODE_ENABLE_REMOTE_CONTROL`, `OTEL_LOG_MESSAGE_CONTENT` | Not present in the v2.1.348 binary.                                                                                                             |
-| `CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY`                          | Needs v2.1.348, newer than the README's compatible floor; ignored below that.                                                                   |
+| Item                                                            | Problem                                                                       |
+| --------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Remote Control vs feature flags                                 | Enabled and blocked at once; see above.                                       |
+| `CLAUDE_CODE_MAX_SUBAGENTS_PER_SESSION`                         | Removed upstream in v2.1.224; a no-op.                                        |
+| `CLAUDE_CODE_ENABLE_REMOTE_CONTROL`, `OTEL_LOG_MESSAGE_CONTENT` | Not present in the v2.1.348 binary.                                           |
+| `CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY`                          | Needs v2.1.348, newer than the README's compatible floor; ignored below that. |
 
 ## Related
 
