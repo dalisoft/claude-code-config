@@ -57,7 +57,7 @@ app.
 | `remoteControlAtStartup`                           | `false` | Do not connect automatically when a session starts.           |
 | `disableRemoteControl`                             | `false` | Not blocked by settings.                                      |
 | `agentPushNotifEnabled`, `inputNeededNotifEnabled` | `true`  | Push notifications while it is connected.                     |
-| `CLAUDE_CODE_ENABLE_REMOTE_CONTROL`                | `1`     | Not found in the v2.1.348 binary or reference; has no effect. |
+| `CLAUDE_CODE_ENABLE_REMOTE_CONTROL`                | `0`     | Not found in the v2.1.348 binary or reference; has no effect. |
 
 Requirements: a Pro, Max, Ultra, Team or Enterprise login (no API keys), the
 default API endpoint (no `ANTHROPIC_BASE_URL`), and feature-flag fetching.
