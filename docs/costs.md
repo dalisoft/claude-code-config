@@ -101,10 +101,7 @@ Set the "On" ones to their off value for the leanest possible session.
 ## Third-party models
 
 A cheaper backend changes the price per token, not the token count, so
-everything above still applies. Two additions: lower the compact window to
-fit the model, and expect the 1h cache setting to have no effect unless the
-backend implements Anthropic-style caching. See
-[third-party.md](third-party.md).
+everything above still applies. See [third-party.md](third-party.md).
 
 ## Checking usage
 
