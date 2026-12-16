@@ -40,7 +40,6 @@ and pass it with `--settings`, which overrides user settings for that launch:
     "ANTHROPIC_DEFAULT_SONNET_MODEL": "<fast model id>",
     "ANTHROPIC_DEFAULT_HAIKU_MODEL": "<fast model id>",
     "CLAUDE_CODE_MAX_CONTEXT_TOKENS": "<model window>",
-    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "<about 75% of the window, at least 100000>",
     "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS": "1",
     "ENABLE_TOOL_SEARCH": "false"
   },
@@ -75,22 +74,13 @@ as LiteLLM in between and point `ANTHROPIC_BASE_URL` at the gateway.
 
 ## What in this config matters
 
-| Setting                                                        | Value here | On a third-party backend                                                                                                     |
-| -------------------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `API_TIMEOUT_MS`                                               | `3000000`  | Already generous. Local models can take minutes to start answering.                                                          |
-| `CLAUDE_CODE_ATTRIBUTION_HEADER`                               | `0`        | Keep. See prompt caching below.                                                                                              |
-| `CLAUDE_CODE_ALWAYS_ENABLE_EFFORT`                             | `1`        | Sends the effort parameter for unknown model IDs. Set `0` if the backend rejects it.                                         |
-| `CLAUDE_CODE_AUTO_COMPACT_WINDOW`                              | `400000`   | Too large for most of these models. Lower it per launch.                                                                     |
-| `CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT`         | `0`        | Claude Code assumes a window for IDs it does not know, up to 1M. Give it the real one with `CLAUDE_CODE_MAX_CONTEXT_TOKENS`. |
-| `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS`                       | `0`        | Set `1` when the backend rejects `anthropic-beta` headers or unknown fields.                                                 |
-| `ENABLE_TOOL_SEARCH`                                           | `1`        | Depends on a beta. Set `false` to load MCP tools upfront.                                                                    |
-| `CLAUDE_CODE_DISABLE_THINKING`, `DISABLE_INTERLEAVED_THINKING` | `0`        | Set `1` if the backend rejects the `thinking` parameter.                                                                     |
-| `CLAUDE_CODE_DISABLE_NONSTREAMING_FALLBACK`                    | `0`        | Set `1` if a proxy makes the fallback run tools twice.                                                                       |
-| `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY`                   | `0`        | Set `1` to fill `/model` from the gateway's `/v1/models`.                                                                    |
-| `CLAUDE_CODE_GATEWAY_HINT_HEADERS`                             | `0`        | No `x-claude-code-*` hint headers are sent.                                                                                  |
-| `CLAUDE_CODE_PROXY_RESOLVES_HOSTS`                             | `1`        | An HTTP proxy, if any, does the DNS resolution.                                                                              |
-| `promptCacheTtl`                                               | `1h`       | Only meaningful where the backend implements Anthropic-style caching.                                                        |
-| `fallbackModel`                                                | `[sonnet]` | Falls back to whatever `sonnet` is mapped to.                                                                                |
+| Setting                                      | Value here | On a third-party backend                                                     |
+| -------------------------------------------- | ---------- | ---------------------------------------------------------------------------- |
+| `API_TIMEOUT_MS`                             | `3000000`  | Already generous. Local models can take minutes to start answering.          |
+| `CLAUDE_CODE_ATTRIBUTION_HEADER`             | `0`        | Keep. See prompt caching below.                                              |
+| `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS`     | `0`        | Set `1` when the backend rejects `anthropic-beta` headers or unknown fields. |
+| `ENABLE_TOOL_SEARCH`                         | `1`        | Depends on a beta. Set `false` to load MCP tools upfront.                    |
+| `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY` | `0`        | Set `1` to fill `/model` from the gateway's `/v1/models`.                    |
 
 Unavailable with a custom `ANTHROPIC_BASE_URL`: Remote Control and the advisor
 tool. Auto mode relies on a Claude classifier, so on a non-Claude backend
