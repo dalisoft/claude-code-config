@@ -1,5 +1,9 @@
 # claude-code-config
 
+| Config version | Compatible         |
+| -------------- | ------------------ |
+| v2.1.346       | v2.1.333 and later |
+
 @dalisoft's [Claude Code](https://code.claude.com/docs) configuration: one
 `settings.json`, a matching fish environment block, and a guide per feature
 explaining what is set and why.
