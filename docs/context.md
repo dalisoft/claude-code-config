@@ -24,6 +24,10 @@ To change it for one session use `/autocompact 500k` or
 `autoCompactWindow` setting, so edit the env var to change it permanently. The
 minimum is `100000`.
 
+The window and the idle threshold below are set as a pair by the context
+preset of a plan profile (`econom` 272K/128K, `smart` 400K/160K). This repo
+ships `smart`. See [costs.md](costs.md#profiles) and `/profile`.
+
 ## Compaction
 
 | Key                                   | Value    | Effect                                                                                    |
