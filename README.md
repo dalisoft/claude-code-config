@@ -85,6 +85,24 @@ both files.
 | `/disable-rc`      | Turn it off and stop fetching feature flags.                                                                |
 | `/profile <name>`  | Apply a [plan profile](docs/costs.md#profiles): `pro`, `max5`, `max20` or `vip`.                            |
 
+## Formatting
+
+[Biome](https://biomejs.dev) sorts and formats JSON, and
+[rumdl](https://github.com/rvben/rumdl) formats and lints Markdown. Both are
+dev dependencies, installed with [Bun](https://bun.sh).
+
+```sh
+bun install
+bun run format   # sort keys, format JSON and Markdown in place
+bun run lint     # check only
+```
+
+On save, the same happens in the editor: the repo ships
+[`.zed/settings.json`](.zed/settings.json) and
+[`.vscode/settings.json`](.vscode/settings.json). VS Code needs the two
+recommended extensions; Zed needs its Biome extension and runs rumdl through
+`bun x`.
+
 ## MCP auth
 
 | Agent    | Command        | Guide                                                                             |
