@@ -76,7 +76,7 @@ model in `modelSettings`, or `effortLevel`), then the model's own default.
 | `API_TIMEOUT_MS`                                    | `3000000`    | 50 minutes for response headers, for slow local or third-party backends.                |
 
 The right model, effort and advisor depend on the plan. Use `/profile pro`,
-`/profile max5` or `/profile max20` to apply a matching set; see
+`/profile max5`, `/profile max20` or `/profile vip` to apply a matching set; see
 [costs.md](costs.md#profiles).
 
 ## Subagent model
