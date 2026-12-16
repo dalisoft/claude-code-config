@@ -97,6 +97,9 @@ bun run format   # sort keys, format JSON and Markdown in place
 bun run lint     # check only
 ```
 
+On commit, [lefthook](https://lefthook.dev) runs both on the staged files
+and re-stages what they fixed. `bun install` sets the hook up.
+
 On save, the same happens in the editor: the repo ships
 [`.zed/settings.json`](.zed/settings.json) and
 [`.vscode/settings.json`](.vscode/settings.json). VS Code needs the two
