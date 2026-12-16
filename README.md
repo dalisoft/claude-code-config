@@ -82,6 +82,7 @@ both files.
 | `/disable-advisor` | Turn it off (the shipped state).                                                                            |
 | `/enable-rc`       | Turn [Remote Control](docs/experimental.md#remote-control) on, which also re-enables feature-flag fetching. |
 | `/disable-rc`      | Turn it off and stop fetching feature flags.                                                                |
+| `/profile <name>`  | Apply a [plan profile](docs/costs.md#profiles): `pro`, `max5` or `max20`.                                   |
 
 ## MCP auth
 
