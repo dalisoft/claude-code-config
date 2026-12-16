@@ -17,13 +17,48 @@ API key it is money. The same levers apply to both. Config lives in
 | Fixed prompt overhead          | Short system prompt, deferred MCP tools | [context.md](context.md#what-is-loaded-into-context) |
 | Extras that bill separately    | Fast mode, advisor, workflows all off   | [experimental.md](experimental.md)                   |
 
-## Models
+## Profiles
 
-| Plan or billing | Main model               | Subagents                 | Notes                                           |
-| --------------- | ------------------------ | ------------------------- | ----------------------------------------------- |
-| Max 5x / 10x    | `opus` at `medium`       | `sonnet`, forced          | What this repo ships.                           |
-| Pro             | `sonnet` at `high`       | `sonnet` or `haiku`       | Switch to `/model opus` only for hard problems. |
-| API key         | `sonnet`, Opus on demand | `haiku` for simple agents | Also set the cache TTLs to `5m`; see below.     |
+One recommended combination of context, models, effort and advisor per plan.
+Apply one with `/profile <name>` from a session started in this repo; it edits
+`settings.json` and the fish block together.
+
+| Profile | Plan             | Context  | Main model         | Subagent model       | Advisor   |
+| ------- | ---------------- | -------- | ------------------ | -------------------- | --------- |
+| `pro`   | Pro              | `econom` | Opus 5.5, `medium` | Haiku 5.5, `xhigh`   | off       |
+| `max5`  | Max 5x           | `smart`  | Opus 5.5, `medium` | Sonnet 5.5, `medium` | Fable 5.2 |
+| `max20` | Max 20x or Ultra | `smart`  | Opus 5.5, `high`   | Sonnet 5.5, `high`   | off       |
+
+Current profile: none exactly. The shipped config is `smart` context, Opus 5.5
+at `medium`, Sonnet 5.5 subagents at `high`, advisor off, which sits between
+`max5` and `max20`.
+
+Why each one looks the way it does:
+
+- **`pro`**: the plan limit is the constraint. A smaller window keeps every
+  turn cheap, and delegated work goes to Haiku, with `xhigh` effort to make up
+  for the smaller model. No advisor, since each consultation is extra usage.
+- **`max5`**: enough room for the 400K window and Sonnet subagents. Effort
+  stays at `medium` everywhere, and the Fable advisor covers the few decisions
+  where more reasoning pays off, instead of paying for `high` on every step.
+- **`max20`**: usage is no longer the constraint, so effort goes to `high` on
+  both the main model and the subagents. With Opus already at `high`, the
+  advisor adds little and is off.
+
+Context presets, from the `ai-context` script in
+[dalisoft/dotfiles](https://github.com/dalisoft/dotfiles):
+
+| Preset    | Compact window | Idle compact from | Used by         |
+| --------- | -------------- | ----------------- | --------------- |
+| `minimal` | 200K           | 100K              |                 |
+| `econom`  | 272K           | 128K              | `pro`           |
+| `smart`   | 400K           | 160K              | `max5`, `max20` |
+| `max`     | 1M             | 200K              |                 |
+
+On an API key, start from `pro` and also set the cache TTLs to `5m`; see
+[Caching](#caching).
+
+## Models
 
 Guidelines:
 
