@@ -1,0 +1,50 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+  "assist": {
+    "actions": {
+      "source": {
+        "useSortedKeys": "on",
+        "useSortedPackageJson": "off"
+      }
+    },
+    "enabled": true
+  },
+  "files": {
+    "ignoreUnknown": true,
+    "includes": [
+      "**"
+    ]
+  },
+  "formatter": {
+    "attributePosition": "multiline",
+    "bracketSameLine": false,
+    "bracketSpacing": true,
+    "delimiterSpacing": true,
+    "enabled": true,
+    "expand": "always",
+    "formatWithErrors": true,
+    "lineEnding": "auto",
+    "lineWidth": 80,
+    "trailingNewline": true,
+    "useEditorconfig": true
+  },
+  "json": {
+    "formatter": {
+      "bracketSpacing": true,
+      "trailingCommas": "none"
+    }
+  },
+  "linter": {
+    "enabled": false
+  },
+  "markdown": {
+    "formatter": {
+      "enabled": false
+    }
+  },
+  "vcs": {
+    "clientKind": "git",
+    "enabled": true,
+    "useIgnoreFile": true
+  }
+}
